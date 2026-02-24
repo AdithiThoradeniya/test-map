@@ -1,0 +1,52 @@
+// Auto-generated test file for {{fileName}}
+import { describe, expect, test, mock } from 'bun:test';
+import {
+{{#each exports}}
+{{name}},
+{{/each}}
+} from './{{fileName}}';
+
+{{#each functions}}
+describe('{{name}}', () => {
+test('should handle basic case', {{#if isAsync}}async {{/if}}() => {
+// TODO: Implement test for {{name}}
+{{#if isAsync}}
+// const result = await {{name}}();
+{{else}}
+// const result = {{name}}();
+{{/if}}
+expect(true).toBe(true);
+});
+
+{{#if hasErrorHandling}}
+test('should handle error cases', {{#if isAsync}}async {{/if}}() => {
+// TODO: Implement error handling test
+});
+{{/if}}
+
+{{#if ../testSettings.generateEdgeCases}}
+test('should handle edge cases', {{#if isAsync}}async {{/if}}() => {
+// TODO: Implement edge cases
+});
+{{/if}}
+});
+
+{{/each}}
+
+{{#each classes}}
+describe('{{name}}', () => {
+test('should instantiate correctly', () => {
+const instance = new {{name}}({{#each constructorParams}}/* {{name}}: {{type}} */{{#unless @last}},
+{{/unless}}{{/each}});
+expect(instance).toBeInstanceOf({{name}});
+});
+
+{{#each methods}}
+test('method {{name}} should work', {{#if isAsync}}async {{/if}}() => {
+// const instance = new {{../name}}();
+// await instance.{{name}}();
+});
+{{/each}}
+});
+
+{{/each}}
