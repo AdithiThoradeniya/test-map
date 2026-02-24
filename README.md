@@ -72,8 +72,5 @@ export default {
 
 ## Contributing
 
-Contributions are welcome! Please see the [Contributing Guide](CONTRIBUTING.md) for more details.
+Contributions are welcome!
 
-## License
-
-MIT
